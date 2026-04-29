@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success - Noir Étoile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0a0a0a;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+
+        .success-box {
+            padding: 50px;
+            border: 1px solid #d4af37;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 8px;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .status-badge {
+            background: #d4af37;
+            color: black;
+            padding: 5px 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        p { color: #ccc; line-height: 1.6; }
+
+        .btn-home {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-home:hover {
+            background: #d4af37;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-box">
+        <div class="status-badge">ORDER RECEIVED</div>
+        <h1>Thank you!</h1>
+        <p>Your order is now being <strong>prepared</strong> in our kitchen. Please wait for a few minutes while our chefs work their magic.</p>
+        <p style="font-size: 13px; margin-top: 10px;">Payment Method: <span id="payMethod">Cash on Delivery</span></p>
+        
+        <button class="btn-home" onclick="window.location.href='index.html'">Back to Home</button>
+    </div>
+</body>
+</html>

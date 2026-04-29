@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GCash Payment - Noir Étoile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #007dfe; /* GCash Blue */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+            text-align: center;
+        }
+        .qr-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            color: #333;
+            width: 350px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .logo { width: 150px; margin-bottom: 20px; }
+        .qr-img { width: 220px; height: 220px; border: 1px solid #eee; margin: 15px 0; }
+        .amount-box { background: #f0f7ff; padding: 10px; border-radius: 10px; margin-bottom: 20px; }
+        .amount-box span { display: block; font-size: 12px; color: #666; }
+        .amount-box strong { font-size: 24px; color: #007dfe; }
+        .btn-paid {
+            background: #007dfe;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .btn-paid:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="qr-container">
+        <img src="images/gcash_logo.png" class="logo" alt="GCash">
+        <p style="font-size: 14px; margin-bottom: 5px;">Scan QR to Pay</p>
+        
+        <img src="images/my_gcash_qr.png" class="qr-img" alt="GCash QR Code">
+
+        <div class="amount-box">
+            <span>Total Amount to Pay:</span>
+            <strong id="displayTotal">₱0.00</strong>
+        </div>
+
+        <button class="btn-paid" onclick="confirmPayment()">I Have Paid</button>
+        <p style="font-size: 10px; color: #999; margin-top: 15px;">Please take a screenshot of your transaction for verification.</p>
+    </div>
+
+    <script>
+        // Kunin ang total mula sa localStorage
+        window.onload = function() {
+            const total = localStorage.getItem('lastOrderTotal') || "₱0.00";
+            document.getElementById('displayTotal').innerText = total;
+        };
+
+        function confirmPayment() {
+    // Optional: Magpakita muna ng loading effect bago lumipat
+    alert("Payment recorded! We will verify your transaction shortly.");
+    window.location.href = "thankyou_gcash.html"; // Lilipat na dito
+}
+    </script>
+</body>
+</html>

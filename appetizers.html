@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appetizers - Noir Étoile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+
+    <nav class="top-nav">
+        <div class="nav-btns">
+            <button onclick="window.location.href='index.html'">Home</button>
+            <button onclick="window.location.href='appetizers.html'">Appetizers</button>
+            <button onclick="window.location.href='maindish.html'">Main Dish</button>
+            <button onclick="window.location.href='desserts.html'">Desserts</button>
+            <button onclick="window.location.href='drinks.html'">Drinks</button>
+            <button onclick="window.location.href='hotdeals.html'">Hot Deals</button>
+            <button onclick="window.location.href='login.html'" class="logout-btn">Logout</button>
+        </div>
+        <input type="text" placeholder="Search menu..." class="search-bar" id="menuSearch">
+    </nav>
+
+    <div class="menu-container">
+        <h1 class="gold-title">Appetizers</h1>
+        <div class="menu-grid">
+            
+            <div class="item-card">
+                <img src="images/fries.png" alt="Fries">
+                <div class="item-info">
+                    <h3>Midnight Truffle Fries</h3>
+                    <span class="price">₱185.00</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(this, -1, 185, 'Midnight Truffle Fries')">-</button>
+                        <span class="qty-num">0</span>
+                        <button class="qty-btn" onclick="changeQty(this, 1, 185, 'Midnight Truffle Fries')">+</button>
+                    </div>
+                    <button class="order-btn" onclick="updateCartDisplay()">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <img src="images/calamari.png" alt="Calamari">
+                <div class="item-info">
+                    <h3>Noir Calamari</h3>
+                    <span class="price">₱240.00</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(this, -1, 240, 'Noir Calamari')">-</button>
+                        <span class="qty-num">0</span>
+                        <button class="qty-btn" onclick="changeQty(this, 1, 240, 'Noir Calamari')">+</button>
+                    </div>
+                    <button class="order-btn" onclick="updateCartDisplay()">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <img src="images/salad.png" alt="Salad">
+                <div class="item-info">
+                    <h3>Glow Garden Salad</h3>
+                    <span class="price">₱210.00</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(this, -1, 210, 'Glow Garden Salad')">-</button>
+                        <span class="qty-num">0</span>
+                        <button class="qty-btn" onclick="changeQty(this, 1, 210, 'Glow Garden Salad')">+</button>
+                    </div>
+                    <button class="order-btn" onclick="updateCartDisplay()">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <img src="images/wings.png" alt="Wings">
+                <div class="item-info">
+                    <h3>Stellar Wings</h3>
+                    <span class="price">₱280.00</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(this, -1, 280, 'Stellar Wings')">-</button>
+                        <span class="qty-num">0</span>
+                        <button class="qty-btn" onclick="changeQty(this, 1, 280, 'Stellar Wings')">+</button>
+                    </div>
+                    <button class="order-btn" onclick="updateCartDisplay()">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="cart-bar" id="cartBar">
+        <div class="cart-info">
+            <span id="itemCount">0 Items</span> | 
+            <span id="totalDisplay">Total: ₱0.00</span>
+        </div>
+        <button class="checkout-btn" onclick="window.location.href='checkout.html'">PROCEED TO CHECKOUT</button>
+    </div>
+
+    <script>
+        // 1. Memory of the cart (Shopee logic)
+        let cart = JSON.parse(localStorage.getItem('noir_cart')) || [];
+
+        // Update display on load
+        window.onload = function() {
+            updateCartDisplay();
+            syncQuantityNumbers();
+        };
+
+        // I-sync ang mga numero sa menu cards based sa cart memory
+        function syncQuantityNumbers() {
+            const cards = document.querySelectorAll('.item-card');
+            cards.forEach(card => {
+                const name = card.querySelector('h3').innerText;
+                const itemInCart = cart.find(item => item.name === name);
+                if (itemInCart) {
+                    card.querySelector('.qty-num').innerText = itemInCart.qty;
+                }
+            });
+        }
+
+        function changeQty(btn, change, price, name) {
+            const qtySpan = btn.parentElement.querySelector('.qty-num');
+            let currentQty = parseInt(qtySpan.innerText);
+            
+            currentQty += change;
+            if (currentQty < 0) currentQty = 0;
+            qtySpan.innerText = currentQty;
+
+            // 3. I-update ang cart array base sa item name
+            const itemIndex = cart.findIndex(item => item.name === name);
+            
+            if (currentQty > 0) {
+                if (itemIndex > -1) {
+                    cart[itemIndex].qty = currentQty;
+                } else {
+                    cart.push({ name: name, price: price, qty: currentQty });
+                }
+            } else if (itemIndex > -1) {
+                cart.splice(itemIndex, 1);
+            }
+
+            // 4. I-save sa memory para hindi mawala pag lipat ng page
+            localStorage.setItem('noir_cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            let totalItems = 0;
+            let totalAmount = 0;
+
+            cart.forEach(item => {
+                totalItems += item.qty;
+                totalAmount += (item.qty * item.price);
+            });
+
+            const cartBar = document.getElementById('cartBar');
+            if (totalItems > 0) {
+                cartBar.style.display = 'flex';
+                document.getElementById('itemCount').innerText = totalItems + " Items";
+                document.getElementById('totalDisplay').innerText = "Total: ₱" + totalAmount.toLocaleString(undefined, {minimumFractionDigits: 2});
+            } else {
+                cartBar.style.display = 'none';
+            }
+        }
+
+        // Search Functionality
+        document.getElementById('menuSearch').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let cards = document.querySelectorAll('.item-card');
+
+            cards.forEach(card => {
+                let title = card.querySelector('h3').innerText.toLowerCase();
+                if (title.includes(filter)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

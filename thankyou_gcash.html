@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Received - Noir Étoile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .thankyou-box {
+            background: rgba(10, 10, 10, 0.95);
+            width: 90%;
+            max-width: 600px;
+            padding: 60px 40px;
+            border-radius: 10px;
+            border: 1.5px solid #d4af37;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+        }
+
+        .status-badge {
+            background: #d4af37;
+            color: black;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .method-text {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .btn-home {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 12px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block; /* Mahalaga para maging clickable ang buong box */
+            transition: 0.3s;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-home:hover {
+            background: #d4af37;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="thankyou-box">
+        <div class="status-badge">Payment Received</div>
+        <h1>Thank you!</h1>
+        
+        <p>
+            Your GCash payment has been recorded. Your order is now being <b>prepared</b> in our kitchen. 
+            Please wait for a few minutes while our chefs work their magic.
+        </p>
+
+        <div class="method-text">Payment Method: GCash (Verifying)</div>
+
+        <a href="index.html" class="btn-home" onclick="clearSession()">Back to Home</a>
+    </div>
+
+    <script>
+        function clearSession() {
+            // Nililinis ang cart para empty na siya sa susunod na order
+            localStorage.removeItem('noir_cart');
+            localStorage.removeItem('lastOrderTotal');
+            
+            // Optional: Pwedeng mag-alert or log bago lumipat
+            console.log("Session cleared. Redirecting to Home...");
+        }
+    </script>
+
+</body>
+</html>

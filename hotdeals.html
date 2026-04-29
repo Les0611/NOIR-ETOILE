@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Deals - Noir Étoile</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Saktong design ng Cart Bar gaya ng sa Drinks page */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #000000; /* Black background gaya ng sa screenshot */
+            border-top: 2px solid #d4af37; /* Gold top border */
+            color: white;
+            padding: 15px 80px;
+            display: none; /* Lilitaw lang pag may laman */
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .cart-info {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        #totalDisplay {
+            color: #d4af37; /* Gold color para sa Total Amount */
+        }
+
+        .checkout-btn {
+            background: #d4af37; /* Gold background */
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: white;
+            color: black;
+        }
+    </style>
+</head>
+<body class="menu-page">
+
+    <nav class="top-nav">
+        <div class="nav-btns">
+            <button onclick="window.location.href='home.html'">Home</button>
+            <button onclick="window.location.href='appetizers.html'">Appetizers</button>
+            <button onclick="window.location.href='maindish.html'">Main Dish</button>
+            <button onclick="window.location.href='desserts.html'">Desserts</button>
+            <button onclick="window.location.href='drinks.html'">Drinks</button>
+            <button onclick="window.location.href='hotdeals.html'" style="color: #d4af37;">Hot Deals</button>
+            <button onclick="window.location.href='index.html'" class="logout-btn">Logout</button>
+        </div>
+        <input type="text" placeholder="Search deals..." class="search-bar" id="menuSearch">
+    </nav>
+
+    <div class="menu-container" style="padding-bottom: 120px;">
+        <h1 class="gold-title">Hot Deals</h1>
+        <div class="menu-grid">
+            
+            <div class="item-card">
+                <img src="images/hot_deals.png" alt="Luxury Set">
+                <div class="item-info">
+                    <h3>Midnight Luxury Set</h3>
+                    <p style="font-size: 11px; color: #aaa; margin-bottom: 8px;">Signature Steak + Luxe Red Wine</p>
+                    <span class="price">₱950.00</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(this, -1, 950, 'Midnight Luxury Set')">-</button>
+                        <span class="qty-num">0</span>
+                        <button class="qty-btn" onclick="changeQty(this, 1, 950, 'Midnight Luxury Set')">+</button>
+                    </div>
+                    <button class="order-btn" onclick="availImmediate('Midnight Luxury Set', 950, this)">Avail Deal</button>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <img src="images/midnight_rush.png" alt="Rush Bundle">
+                <div class="item-info">
+                    <h3>Midnight Rush Bundle</h3>
+                    <p style="font-size: 11px; color: #aaa; margin-bottom: 8px;">Midnight Burger + Aura Iced Coffee</p>
+                    <span class="price">₱480.00</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(this, -1, 480, 'Midnight Rush Bundle')">-</button>
+                        <span class="qty-num">0</span>
+                        <button class="qty-btn" onclick="changeQty(this, 1, 480, 'Midnight Rush Bundle')">+</button>
+                    </div>
+                    <button class="order-btn" onclick="availImmediate('Midnight Rush Bundle', 480, this)">Avail Deal</button>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <img src="images/stellar_midnight.png" alt="Starters Pack">
+                <div class="item-info">
+                    <h3>Stellar Starters Pack</h3>
+                    <p style="font-size: 11px; color: #aaa; margin-bottom: 8px;">Stellar Wings + Truffle Fries</p>
+                    <span class="price">₱410.00</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(this, -1, 410, 'Stellar Starters Pack')">-</button>
+                        <span class="qty-num">0</span>
+                        <button class="qty-btn" onclick="changeQty(this, 1, 410, 'Stellar Starters Pack')">+</button>
+                    </div>
+                    <button class="order-btn" onclick="availImmediate('Stellar Starters Pack', 410, this)">Avail Deal</button>
+                </div>
+            </div>
+
+            <div class="item-card">
+                <img src="images/midnight_medley.png" alt="Garden Combo">
+                <div class="item-info">
+                    <h3>Noir Garden Combo</h3>
+                    <p style="font-size: 11px; color: #aaa; margin-bottom: 8px;">Garlic Pasta + Midnight Matcha</p>
+                    <span class="price">₱440.00</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(this, -1, 440, 'Noir Garden Combo')">-</button>
+                        <span class="qty-num">0</span>
+                        <button class="qty-btn" onclick="changeQty(this, 1, 440, 'Noir Garden Combo')">+</button>
+                    </div>
+                    <button class="order-btn" onclick="availImmediate('Noir Garden Combo', 440, this)">Avail Deal</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="cart-bar" id="cartBar">
+        <div class="cart-info">
+            <span id="itemCount">0 Items</span> | 
+            <span id="totalDisplay">Total: ₱0.00</span>
+        </div>
+        <button class="checkout-btn" onclick="window.location.href='checkout.html'">PROCEED TO CHECKOUT</button>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('noir_cart')) || [];
+
+        window.onload = function() {
+            updateCartDisplay();
+            syncQuantityNumbers();
+        };
+
+        function syncQuantityNumbers() {
+            const cards = document.querySelectorAll('.item-card');
+            cards.forEach(card => {
+                const name = card.querySelector('h3').innerText;
+                const itemInCart = cart.find(item => item.name === name);
+                if (itemInCart) {
+                    card.querySelector('.qty-num').innerText = itemInCart.qty;
+                }
+            });
+        }
+
+        function availImmediate(name, price, btn) {
+            const qtySpan = btn.parentElement.querySelector('.qty-num');
+            let currentQty = parseInt(qtySpan.innerText);
+            
+            if (currentQty === 0) {
+                currentQty = 1;
+                qtySpan.innerText = currentQty;
+                addToCart(name, price, currentQty);
+            } else {
+                alert(name + " is already in your cart!");
+            }
+        }
+
+        function changeQty(btn, change, price, name) {
+            const qtySpan = btn.parentElement.querySelector('.qty-num');
+            let currentQty = parseInt(qtySpan.innerText);
+            
+            currentQty += change;
+            if (currentQty < 0) currentQty = 0;
+            qtySpan.innerText = currentQty;
+
+            addToCart(name, price, currentQty);
+        }
+
+        function addToCart(name, price, qty) {
+            const itemIndex = cart.findIndex(item => item.name === name);
+            
+            if (qty > 0) {
+                if (itemIndex > -1) {
+                    cart[itemIndex].qty = qty;
+                } else {
+                    cart.push({ name: name, price: price, qty: qty });
+                }
+            } else if (itemIndex > -1) {
+                cart.splice(itemIndex, 1);
+            }
+
+            localStorage.setItem('noir_cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            let totalItems = 0;
+            let totalAmount = 0;
+
+            // Siguraduhing latest ang data mula sa localStorage
+            let currentCart = JSON.parse(localStorage.getItem('noir_cart')) || [];
+
+            currentCart.forEach(item => {
+                totalItems += item.qty;
+                totalAmount += (item.qty * item.price);
+            });
+
+            const cartBar = document.getElementById('cartBar');
+            if (totalItems > 0) {
+                cartBar.style.display = 'flex';
+                // Saktong format gaya ng sa screenshot
+                document.getElementById('itemCount').innerText = totalItems + " Items";
+                document.getElementById('totalDisplay').innerText = "Total: ₱" + totalAmount.toLocaleString(undefined, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            } else {
+                cartBar.style.display = 'none';
+            }
+        }
+
+        // Search Functionality
+        document.getElementById('menuSearch').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let cards = document.querySelectorAll('.item-card');
+
+            cards.forEach(card => {
+                let title = card.querySelector('h3').innerText.toLowerCase();
+                card.style.display = title.includes(filter) ? "flex" : "none";
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction Success - Noir Étoile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a; /* Dark background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .thankyou-box {
+            background: rgba(10, 10, 10, 0.95);
+            width: 90%;
+            max-width: 600px;
+            padding: 60px 40px;
+            border-radius: 10px;
+            border: 1.5px solid #d4af37; /* Gold border */
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+        }
+
+        .status-badge {
+            background: #22c55e; /* Green para sa Approved */
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .method-text {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .btn-home {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 12px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-home:hover {
+            background: #d4af37;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="thankyou-box">
+        <div class="status-badge">Payment Approved</div>
+        <h1>Thank you!</h1>
+        
+        <p>
+            Your credit card transaction has been successfully processed. 
+            Your order is now being <b>prepared</b> in our kitchen with the utmost care.
+        </p>
+
+        <div class="method-text">Payment Method: Credit Card (Verified)</div>
+
+        <a href="index.html" class="btn-home" onclick="clearSession()">Back to Home</a>
+    </div>
+
+    <script>
+        function clearSession() {
+            // Nililinis ang cart at order total para sa susunod na customer
+            localStorage.removeItem('noir_cart');
+            localStorage.removeItem('lastOrderTotal');
+        }
+    </script>
+
+</body>
+</html>

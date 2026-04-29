@@ -1,0 +1,284 @@
+/* style.css - Noir Étoile Master Styles */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0a0a0a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* --- Page Backgrounds --- */
+.home-page {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/homepage.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-page {
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('images/menubg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* --- Navigation --- */
+.top-nav {
+    background: rgba(0, 0, 0, 0.95);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-btns {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-btns button {
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 8px 18px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btns button:hover {
+    background: #d4af37;
+    color: black;
+}
+
+/* Logout Button Specific Style */
+.logout-btn {
+    border-color: #888 !important;
+    color: #888 !important;
+}
+
+.logout-btn:hover {
+    background: #8b0000 !important; /* Dark Red pag tinapatan */
+    color: white !important;
+    border-color: #8b0000 !important;
+    box-shadow: 0 0 15px rgba(139, 0, 0, 0.5) !important;
+}
+
+.search-bar {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #444;
+    padding: 8px 20px;
+    color: white;
+    border-radius: 20px;
+    outline: none;
+}
+
+/* --- Homepage Split Layout --- */
+.split-container {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding: 0 10%;
+    gap: 50px;
+}
+
+.left-content {
+    flex: 1;
+    text-align: left;
+}
+
+.main-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: #d4af37;
+    letter-spacing: 5px;
+    line-height: 1.1;
+}
+
+.quote-box {
+    border-left: 2px solid #d4af37;
+    padding-left: 20px;
+    margin: 30px 0;
+    max-width: 500px;
+}
+
+.quote-box p { font-style: italic; color: #ccc; line-height: 1.6; }
+
+.right-content {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.image-frame {
+    border: 1px solid #d4af37;
+    padding: 15px;
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.image-frame img { width: 380px; height: auto; display: block; }
+
+/* --- Menu Grid System (2x2 Horizontal) --- */
+.menu-container { 
+    padding: 40px 10%; 
+    padding-bottom: 120px; /* Space para sa Cart Bar sa baba */
+}
+
+.gold-title {
+    font-family: 'Playfair Display', serif;
+    color: #d4af37;
+    font-size: 40px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.item-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.item-card:hover { 
+    border-color: #d4af37; 
+    transform: translateY(-5px); 
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.item-card img {
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.item-info { padding: 20px; text-align: left; flex: 1; }
+
+.item-info h3 { font-size: 18px; margin-bottom: 8px; }
+
+.price { color: #d4af37; font-size: 20px; font-weight: bold; display: block; margin-bottom: 15px; }
+
+/* --- Interactive Quantity Controls (Shopee Style) --- */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.qty-btn {
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.qty-btn:hover {
+    background: #d4af37;
+    color: black;
+}
+
+.qty-num {
+    font-size: 16px;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+.order-btn {
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.order-btn:hover { background: #d4af37; color: black; }
+
+/* --- Floating Cart Bar (Kiosk Style) --- */
+.cart-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    border-top: 2px solid #d4af37;
+    padding: 20px 10%;
+    display: none; /* Magpapakita lang via JavaScript kung may laman */
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2000;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.8);
+}
+
+.cart-info {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+#totalDisplay {
+    color: #d4af37;
+    margin-left: 10px;
+}
+
+.checkout-btn {
+    background: #d4af37;
+    color: black;
+    border: none;
+    padding: 12px 35px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.checkout-btn:hover {
+    background: white;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}

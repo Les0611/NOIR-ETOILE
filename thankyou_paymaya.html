@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Success - Noir Étoile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        body {
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .box {
+            padding: 60px;
+            border: 1.5px solid #d4af37;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(10, 10, 10, 0.95);
+        }
+        .badge { background: #57bc6e; color: white; padding: 5px 20px; border-radius: 20px; font-size: 12px; margin-bottom: 20px; display: inline-block; }
+        h1 { font-family: 'Playfair Display', serif; color: #d4af37; font-size: 40px; margin-bottom: 20px; }
+        p { color: #ccc; line-height: 1.6; margin-bottom: 40px; }
+        .btn-home {
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 12px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-home:hover { background: #d4af37; color: black; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="badge">MAYA PAYMENT RECORDED</div>
+        <h1>Thank you!</h1>
+        <p>Your Maya transaction is being verified. Your order is now being <b>prepared</b>. Please wait for a few minutes while we light up your day!</p>
+        
+        <a href="index.html" class="btn-home" onclick="localStorage.clear()">Back to Home</a>
+    </div>
+</body>
+</html>

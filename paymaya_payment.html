@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PayMaya Payment - Noir Étoile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+        }
+        .qr-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            color: #333;
+            width: 350px;
+            text-align: center;
+            border-top: 8px solid #57bc6e; /* Maya Green */
+        }
+        .logo { width: 140px; margin-bottom: 20px; }
+        .qr-img { width: 220px; height: 220px; border: 1px solid #eee; margin: 15px 0; }
+        .amount-box { background: #f4f4f4; padding: 10px; border-radius: 10px; margin-bottom: 20px; }
+        .amount-box span { display: block; font-size: 12px; color: #666; }
+        .amount-box strong { font-size: 24px; color: #57bc6e; }
+        .btn-paid {
+            background: #57bc6e;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .btn-paid:hover { background: #45a058; }
+    </style>
+</head>
+<body>
+    <div class="qr-container">
+        <img src="images/maya_logo.png" class="logo" alt="Maya">
+        <p style="font-size: 14px;">Scan to Pay with Maya</p>
+        
+        <img src="images/paymaya_qr.jpg" class="qr-img" alt="Maya QR Code">
+
+        <div class="amount-box">
+            <span>Total Amount:</span>
+            <strong id="displayTotal">₱0.00</strong>
+        </div>
+
+        <button class="btn-paid" onclick="confirmMaya()">I Have Paid</button>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const total = localStorage.getItem('lastOrderTotal') || "₱0.00";
+            document.getElementById('displayTotal').innerText = total;
+        };
+        function confirmMaya() {
+            alert("Maya Payment Processing...");
+            window.location.href = "thankyou_paymaya.html";
+        }
+    </script>
+</body>
+</html>
